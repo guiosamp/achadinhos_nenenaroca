@@ -178,9 +178,18 @@
   .sobre,summary::after{color:#0B5CAD}
   .sobre{color:#0B5CAD}
   .passos li::before{color:#fff; background:#0B6BD3}
-  main h2::after{content:""; display:block; width:56px; height:4px; margin:8px auto 0; background:#8B5A2B; border-radius:2px}
+  main h2::after{content:""; display:block; width:56px; height:4px; margin:8px auto 0; background:#0B6BD3; border-radius:2px}
   .urgencia h2::after{background:#1E88F5}
   footer{background:#07101F; border-top:6px solid #1E88F5}
+
+  .lojas{padding:18px 0; background:#fff; text-align:center; overflow:hidden; border-bottom:1px solid #D3E0F0}
+  .lojas p{margin:0 0 8px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#52606F}
+  .lojas .trilho{display:flex; width:max-content; animation:correr 22s linear infinite}
+  .lojas ul{display:flex; gap:40px; margin:0; padding:0 40px 0 0; list-style:none}
+  .lojas li{font-weight:800; font-size:20px; white-space:nowrap}
+  .lojas:hover .trilho,.lojas:active .trilho{animation-play-state:paused}
+  @keyframes correr{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.lojas .trilho{animation:none; margin:auto} .lojas ul[aria-hidden]{display:none} .lojas .trilho,.lojas ul{flex-wrap:wrap; justify-content:center; width:auto} .lojas li:nth-child(n+5){display:none}}
 </style>
 </head>
 <body>
@@ -243,12 +252,14 @@
   </div>
 </header>
 
-<main class="wrap">
-  <section>
-    <p class="sobre">Lojas monitoradas no grupo</p>
-    <div class="faixa"><span>🛒 Shopee</span><span>🍳 Cozinha</span><span>🧺 Organização</span><span>🧽 Limpeza</span><span>🪴 Decoração</span><span>✨ e muito mais</span></div>
-  </section>
+<!-- Lojas: deixe nas duas listas só as que o grupo realmente posta -->
+<section class="lojas toque" aria-label="Lojas das ofertas">
+  <p>Ofertas de</p>
+  <div class="trilho"><ul><li style="color:#EE4D2D">Shopee</li><li style="color:#2D3277">mercado livre</li><li style="color:#0086FF">magalu</li><li style="color:#C25A00">natura</li><li style="color:#EE4D2D">Shopee</li><li style="color:#2D3277">mercado livre</li><li style="color:#0086FF">magalu</li><li style="color:#C25A00">natura</li></ul><ul aria-hidden="true"><li style="color:#EE4D2D">Shopee</li><li style="color:#2D3277">mercado livre</li><li style="color:#0086FF">magalu</li><li style="color:#C25A00">natura</li><li style="color:#EE4D2D">Shopee</li><li style="color:#2D3277">mercado livre</li><li style="color:#0086FF">magalu</li><li style="color:#C25A00">natura</li></ul></div>
+</section>
 
+
+<main class="wrap">
   <section>
     <p class="sobre">Por que entrar?</p>
     <h2>Tudo que você encontra no grupo</h2>
@@ -259,6 +270,27 @@
       <div class="card"><i>🏆</i><div><b>Lojas de confiança</b><span>Só entra produto bem avaliado, de vendedor com reputação.</span></div></div>
     </div>
     <div class="aviso"><b>Espaço com publicidade:</b> os links são de afiliado. Você paga o mesmo preço e eu recebo uma comissão, que é o que mantém o garimpo.</div>
+  </section>
+
+  <!-- Troque foto, nome, preço e link pelos de 3 ofertas reais -->
+  <section>
+    <h2>Assim chega no seu celular</h2>
+    <div class="carrossel" id="carrossel" tabindex="0" role="region" aria-label="Exemplos de ofertas postadas no grupo">
+        <div class="slide">
+          <img class="foto" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23DCEBFD%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27210%27%20font-size%3D%27130%27%20text-anchor%3D%27middle%27%3E%F0%9F%8D%B3%3C/text%3E%3Ctext%20x%3D%27200%27%20y%3D%27320%27%20font-size%3D%2728%27%20font-family%3D%27sans-serif%27%20text-anchor%3D%27middle%27%20fill%3D%27%2314202E%27%3ECozinha%3C/text%3E%3C/svg%3E" alt="Imagem ilustrativa: Cozinha" loading="lazy">
+          <div class="bolha"><b>Nome do produto</b>💰 <span class="por">R$ 00,00</span><br>🛒 Confira aqui: LINK</div>
+        </div>
+        <div class="slide">
+          <img class="foto" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23DCEBFD%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27210%27%20font-size%3D%27130%27%20text-anchor%3D%27middle%27%3E%F0%9F%A7%BA%3C/text%3E%3Ctext%20x%3D%27200%27%20y%3D%27320%27%20font-size%3D%2728%27%20font-family%3D%27sans-serif%27%20text-anchor%3D%27middle%27%20fill%3D%27%2314202E%27%3EOrganiza%C3%A7%C3%A3o%3C/text%3E%3C/svg%3E" alt="Imagem ilustrativa: Organização" loading="lazy">
+          <div class="bolha"><b>Nome do produto</b>💰 <span class="por">R$ 00,00</span><br>🛒 Confira aqui: LINK</div>
+        </div>
+        <div class="slide">
+          <img class="foto" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23DCEBFD%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27210%27%20font-size%3D%27130%27%20text-anchor%3D%27middle%27%3E%F0%9F%A7%BD%3C/text%3E%3Ctext%20x%3D%27200%27%20y%3D%27320%27%20font-size%3D%2728%27%20font-family%3D%27sans-serif%27%20text-anchor%3D%27middle%27%20fill%3D%27%2314202E%27%3ELimpeza%3C/text%3E%3C/svg%3E" alt="Imagem ilustrativa: Limpeza" loading="lazy">
+          <div class="bolha"><b>Nome do produto</b>💰 <span class="por">R$ 00,00</span><br>🛒 Confira aqui: LINK</div>
+        </div>
+    </div>
+    <div class="pontos" id="pontos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="nota">Exemplo ilustrativo de como as ofertas chegam (deslize para ver mais).</p>
   </section>
 
   <section>
@@ -276,35 +308,15 @@
     <ol class="passos">
       <li><span><b>Clique no botão e entre no grupo</b><small>Grupo gratuito. Sem cobrança e sem enrolação.</small></span></li>
       <li><span><b>Ative as notificações</b><small>Seja o primeiro a saber quando uma oferta relâmpago sair.</small></span></li>
-      <li><span><b>Aproveite e economize</b><small>Abra o link, confira o preço e compre na Shopee.</small></span></li>
+      <li><span><b>Aproveite e economize</b><small>Abra o link, confira o preço e compre na loja.</small></span></li>
     </ol>
   </section>
 
-  <!-- Preencha com 3 ofertas reais do grupo e apague o "hidden" -->
-  <section hidden>
-    <h2>Assim chega no seu celular</h2>
-    <div class="carrossel" id="carrossel" tabindex="0" role="region" aria-label="Exemplos de ofertas postadas no grupo">
-        <div class="slide">
-          <img class="foto" src="exemplos/1.jpg" alt="Nome do produto" loading="lazy">
-          <div class="bolha"><b>Nome do produto</b>💰 <span class="por">R$ 00,00</span><br>🛒 Confira aqui: LINK</div>
-        </div>
-        <div class="slide">
-          <img class="foto" src="exemplos/2.jpg" alt="Nome do produto" loading="lazy">
-          <div class="bolha"><b>Nome do produto</b>💰 <span class="por">R$ 00,00</span><br>🛒 Confira aqui: LINK</div>
-        </div>
-        <div class="slide">
-          <img class="foto" src="exemplos/3.jpg" alt="Nome do produto" loading="lazy">
-          <div class="bolha"><b>Nome do produto</b>💰 <span class="por">R$ 00,00</span><br>🛒 Confira aqui: LINK</div>
-        </div>
-    </div>
-    <div class="pontos" id="pontos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    <p class="nota">Três ofertas reais que entraram no grupo (deslize para ver mais). O garimpo muda todo dia.</p>
-  </section>
 
   <section>
     <h2>Perguntas que sempre chegam</h2>
     <details open><summary>É seguro?</summary>
-      <p>Sim. Os links levam para a <b>Shopee</b>: você compra e paga lá dentro, com a garantia dela. Eu não vejo nem toco no seu dinheiro.</p></details>
+      <p>Sim. Os links levam para a <b>loja</b>: você compra e paga lá dentro, com a garantia dela. Eu não vejo nem toco no seu dinheiro.</p></details>
     <details><summary>Quanto custa?</summary>
       <p>Nada. O grupo e o canal são grátis. Eu ganho uma comissão quando você compra por um link daqui, sem custo extra pra você.</p></details>
     <details><summary>Quantas mensagens por dia?</summary>
@@ -331,11 +343,11 @@
   <div class="wrap">
     <div class="marca"><i role="img" aria-label="Logo Serjão Achadinhos"></i> Serjão Achadinhos</div>
     <p>Curadoria diária de produtos para casa. Perfil
-      <a href="https://www.instagram.com/sejaofaz" target="_blank" rel="noopener">@sejaofaz</a>.</p>
-    <p><b>Publicidade:</b> esta página contém links de afiliado. A compra é feita na Shopee, pelo preço normal do produto, e gera comissão para o projeto.</p>
+      <a href="https://www.instagram.com/serjaofaz" target="_blank" rel="noopener">@serjaofaz</a>.</p>
+    <p><b>Publicidade:</b> esta página contém links de afiliado. A compra é feita na própria loja, pelo preço normal do produto, e gera comissão para o projeto.</p>
     <details><summary>Privacidade</summary>
       <p>Esta página não pede nem guarda dados pessoais. Ela usa o Pixel da Meta para medir quantas pessoas clicam nos botões e de qual anúncio vieram. Ao entrar no WhatsApp ou no Telegram, valem as regras de cada app.</p></details>
-    <p style="font-size:13px; margin-top:14px">Preços e disponibilidade mudam na Shopee sem aviso. O valor que vale é o da página do produto.</p>
+    <p style="font-size:13px; margin-top:14px">Não somos canal oficial das lojas citadas. Preços e disponibilidade mudam sem aviso. O valor que vale é o da página do produto.</p>
   </div>
 </footer>
 
